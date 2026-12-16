@@ -19,7 +19,6 @@ jobs:
           test -f /tmp/impression/impression-mobile/run_kiosk.py
           cp -a /tmp/impression/impression-mobile/. .
           rm -f Impression-Mobile-GitHub-Ready.zip
-          rm -rf .github
       - name: Commit application source
         run: |
           git config user.name "github-actions[bot]"
