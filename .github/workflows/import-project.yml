@@ -1,0 +1,29 @@
+name: Import project archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project archive
+        run: |
+          test -f Impression-Mobile-GitHub-Ready.zip
+          mkdir -p /tmp/impression
+          unzip -q Impression-Mobile-GitHub-Ready.zip -d /tmp/impression
+          test -f /tmp/impression/impression-mobile/run_kiosk.py
+          cp -a /tmp/impression/impression-mobile/. .
+          rm -f Impression-Mobile-GitHub-Ready.zip
+          rm -rf .github
+      - name: Commit application source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Impression Mobile application source" || echo "No changes to commit"
+          git push
