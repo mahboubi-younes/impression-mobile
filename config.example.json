@@ -1,0 +1,16 @@
+{
+  "printer_name": "",
+  "max_copies": 10,
+  "max_queue_items": 20,
+  "scanner_name": "",
+  "scan_retention_seconds": 300,
+  "port": 5000,
+  "max_upload_mb": 25,
+  "tunnel_provider": "cloudflared",
+  "retention_seconds": 300,
+  "reset_after_print_seconds": 6,
+  "token_ttl_seconds": 900,
+  "duplicate_cooldown_seconds": 10,
+  "rate_limit_per_minute": 30,
+  "start_fullscreen": true
+}
